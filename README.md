@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
 
-First, run the development server:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# 🚀 Next.js Veri Çekme Stratejileri: Performans Rehberi
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 1. Sequential (Sıralı) Fetch
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Mantık:** Bir veri isteği tamamlanmadan diğeri başlamaz. Kod akışı satır satır birbirini bekler.
 
-## Learn More
+* **Mutfak Benzetmesi:** Önce çorbayı pişirirsin, çorba kaseye konur; ancak o bittikten sonra ana yemeği ocağa koyarsın.
+* **Ne Zaman Kullanılır?** Birinci veriden gelecek sonuç (örn: `userId`), ikinci veri isteği (örn: `userSettings`) için zorunlu bir parametre ise kullanılır.
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Parallel (Paralel) Fetch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Mantık:** Tüm veri istekleri aynı anda başlatılır. JavaScript'teki `Promise.all` yapısı ile yönetilir.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* **Mutfak Benzetmesi:** İki ocağı da aynı anda açarsın. Çorba bir tencerede, ana yemek diğerinde aynı anda pişmeye başlar.
+* **Ne Zaman Kullanılır?** Veriler birbirinden bağımsızsa ve sayfa yüklendiğinde tüm verilerin hazır olması isteniyorsa en ideal yöntemdir.
+* **Örnek:** Ürün detayı ve benzer ürünler listesi.
 
-## Deploy on Vercel
+### 3. Preload Pattern (Ön Yükleme)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Mantık:** Veri çekme işlemini, veriye asıl ihtiyaç duyacak olan alt bileşen (child component) render edilmeden önce üst seviyede tetiklemektir.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **Mutfak Benzetmesi:** Garson mutfağa girerken "Ana yemek siparişi geliyor, hazırlanın!" der. Sen resmi fişi almadan tavayı ısıtmaya başlarsın.
+* **Ne Zaman Kullanılır?** Veriyi çekecek olan yer bir alt bileşendir ancak "waterfall" etkisinden kaçınıp veriyi en tepeden (Page seviyesinden) yola çıkarmak istediğinizde kullanılır.
+* **Önemli:** Kodun daha modüler ve okunabilir kalmasını sağlar.
+
+---
+
