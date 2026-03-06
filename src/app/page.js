@@ -65,7 +65,7 @@ export default async function Page() {
   preloadPosts(); 
 
   // 2. Profili çekiyoruz (2 saniye)
-  const profile = await getProfile();
+  const profile = getProfile();
 
   const duration = (Date.now() - startTime) / 1000;
 
